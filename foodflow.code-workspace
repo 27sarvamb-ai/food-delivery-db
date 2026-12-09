@@ -113,6 +113,22 @@
         },
         "command": "(\"C:\\Program Files\\Git\\cmd\\git.exe\" add -A & \"C:\\Program Files\\Git\\cmd\\git.exe\" commit -m \"FoodFlow: online food delivery database (3NF schema, 24 SQL analysis queries, Flask order-tracking app, tests, report)\" & \"C:\\Program Files\\Git\\cmd\\git.exe\" log --oneline -3 & \"C:\\Program Files\\Git\\cmd\\git.exe\" remote -v & \"C:\\Program Files\\Git\\cmd\\git.exe\" status -sb)",
         "problemMatcher": []
+      },
+      {
+        "label": "Push to GitHub",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        },
+        "command": "((\"C:\\Program Files\\Git\\cmd\\git.exe\" remote get-url origin >nul 2>nul || \"C:\\Program Files\\Git\\cmd\\git.exe\" remote add origin https://github.com/27sarvamb-ai/food-delivery-db.git) & \"C:\\Program Files\\Git\\cmd\\git.exe\" push -u origin main & \"C:\\Program Files\\Git\\cmd\\git.exe\" status -sb)",
+        "problemMatcher": []
       }
     ]
   }
