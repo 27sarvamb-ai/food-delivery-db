@@ -2,6 +2,10 @@
 
 **AMCAT Winter Training, December 2026 · One-Week Analysis Project · Topic: DBMS**
 
+🌐 **Live demo:** https://foodflow-8paj.onrender.com  ·  📂 **Code:** https://github.com/27sarvamb-ai/food-delivery-db
+
+> The free server sleeps when unused — the first visit can take about a minute to wake up.
+
 FoodFlow models how a food order flows **customer → restaurant → kitchen → delivery agent → customer's door**.
 It has a normalised (3NF) SQL database, 24 analysis queries with joins and window functions, and a working web app
 for ordering and live order tracking.
