@@ -1,0 +1,119 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.associations": {
+      "*.sql": "sql"
+    },
+    "python.testing.unittestEnabled": true,
+    "python.testing.unittestArgs": [
+      "-v",
+      "-s",
+      "./tests",
+      "-p",
+      "test_*.py"
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "qwtel.sqlite-viewer",
+      "alexcvzz.vscode-sqlite"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run FoodFlow web app",
+        "type": "shell",
+        "command": "python3 app.py",
+        "windows": {
+          "command": ".\\run_foodflow.bat"
+        },
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "isBackground": true,
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Rebuild database",
+        "type": "shell",
+        "command": "python3 scripts/build_db.py",
+        "windows": {
+          "command": ".venv\\Scripts\\python.exe scripts\\build_db.py"
+        },
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Run tests",
+        "type": "shell",
+        "command": "python3 -m unittest discover -s tests -v",
+        "windows": {
+          "command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+        },
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Install Git (Windows)",
+        "type": "shell",
+        "command": "winget install -e --id Git.Git --source winget --accept-source-agreements --accept-package-agreements",
+        "problemMatcher": []
+      },
+      {
+        "label": "Configure Git identity",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        },
+        "command": "(\"C:\\Program Files\\Git\\cmd\\git.exe\" config --global user.name >nul || \"C:\\Program Files\\Git\\cmd\\git.exe\" config --global user.name \"Narendra Babu K C\") & (\"C:\\Program Files\\Git\\cmd\\git.exe\" config --global user.email >nul || \"C:\\Program Files\\Git\\cmd\\git.exe\" config --global user.email \"27sarvamb-ai@users.noreply.github.com\") & \"C:\\Program Files\\Git\\cmd\\git.exe\" config --global --get user.name & \"C:\\Program Files\\Git\\cmd\\git.exe\" config --global --get user.email & \"C:\\Program Files\\Git\\cmd\\git.exe\" -C \"${workspaceFolder}\" remote -v & \"C:\\Program Files\\Git\\cmd\\git.exe\" -C \"${workspaceFolder}\" log --oneline -3",
+        "problemMatcher": []
+      },
+      {
+        "label": "Commit project",
+        "type": "shell",
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "shell": {
+            "executable": "cmd.exe",
+            "args": [
+              "/d",
+              "/c"
+            ]
+          }
+        },
+        "command": "(\"C:\\Program Files\\Git\\cmd\\git.exe\" add -A & \"C:\\Program Files\\Git\\cmd\\git.exe\" commit -m \"FoodFlow: online food delivery database (3NF schema, 24 SQL analysis queries, Flask order-tracking app, tests, report)\" & \"C:\\Program Files\\Git\\cmd\\git.exe\" log --oneline -3 & \"C:\\Program Files\\Git\\cmd\\git.exe\" remote -v & \"C:\\Program Files\\Git\\cmd\\git.exe\" status -sb)",
+        "problemMatcher": []
+      }
+    ]
+  }
+}
